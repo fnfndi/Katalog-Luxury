@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atelier Minimaliste - Autumn/Winter Collection</title>
+    <title>Atelier Minimaliste - Autumn/Winter Gallery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
@@ -19,7 +19,6 @@
             letter-spacing: 1px;
         }
 
-        /* AREA UTAMA (UKURAN LAYAR HP PREMIUM) */
         .container {
             max-width: 480px;
             margin: 0 auto;
@@ -27,10 +26,9 @@
             padding-bottom: 100px;
         }
 
-        /* HEADER PREMIUM & MINIMALIS */
         .luxury-header {
             text-align: center;
-            padding: 50px 20px 30px 20px;
+            padding: 60px 20px 40px 20px;
         }
         .luxury-header h1 {
             font-family: 'Playfair Display', serif;
@@ -48,7 +46,6 @@
             margin: 0;
         }
 
-        /* SEKAT EDISI TERBARU */
         .collection-title {
             font-family: 'Playfair Display', serif;
             font-style: italic;
@@ -56,34 +53,55 @@
             font-size: 16px;
             color: #555555;
             margin: 20px 0 40px 0;
-            position: relative;
         }
 
-        /* KARTU PRODUK EDITORIAL (FOTO SUPER BESAR) */
+        /* FITUR BARU: EDITORIAL GALLERY SLIDER */
         .editorial-card {
-            margin-bottom: 60px; /* Jarak renggang antar produk agar terkesan mahal */
+            margin-bottom: 70px;
             padding: 0 20px;
         }
-        .editorial-image-wrapper {
-            width: 100%;
-            height: 480px; /* Tinggi foto sangat besar, hampir satu layar penuh */
-            overflow: hidden;
-            background-color: #F5F5F5;
+
+        /* Container Geser */
+        .gallery-wrapper {
+            display: flex;
+            overflow-x: auto; /* Mengizinkan geser horizontal */
+            scroll-snap-type: x mandatory; /* Foto otomatis 'nyangkut' di tengah saat digeser */
+            gap: 10px;
             margin-bottom: 18px;
+            scrollbar-width: none; /* Hilangkan scrollbar di Firefox */
         }
-        .editorial-image {
+        .gallery-wrapper::-webkit-scrollbar {
+            display: none; /* Hilangkan scrollbar di Chrome/Safari/HP */
+        }
+
+        .gallery-item {
+            flex: 0 0 100%; /* Setiap foto memakan 100% lebar layar card */
+            scroll-snap-align: start;
+            height: 520px; /* Foto sedikit lebih tinggi untuk kesan editorial */
+            background-color: #F5F5F5;
+        }
+        .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: grayscale(10%); /* Efek warna agak sinematik */
-            transition: transform 0.5s;
         }
+
+        /* Indikator Titik (Optional Visual Hint) */
+        .scroll-hint {
+            font-size: 9px;
+            color: #999999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
         .editorial-info {
-            text-align: left; /* Rata kiri khas majalah fashion */
+            text-align: left;
         }
         .editorial-title {
             font-family: 'Playfair Display', serif;
-            font-size: 18px;
+            font-size: 19px;
             color: #111111;
             margin-bottom: 6px;
         }
@@ -91,10 +109,9 @@
             font-size: 13px;
             color: #666666;
             font-weight: 300;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
         }
         
-        /* TOMBOL BELI OUTLINE (TRANSPARAN DENGAN GARIS HITAM) */
         .btn-luxury-beli {
             display: inline-block;
             text-decoration: none;
@@ -108,16 +125,11 @@
             letter-spacing: 2px;
             transition: all 0.3s;
         }
-        .btn-luxury-beli:hover {
-            background: #111111;
-            color: #FFFFFF;
-        }
 
-        /* FOOTER BRAND */
         .luxury-footer {
             background: #111111;
             color: #FFFFFF;
-            padding: 60px 30px 120px 30px;
+            padding: 80px 30px 140px 30px;
             text-align: center;
         }
         .footer-brand {
@@ -127,31 +139,7 @@
             text-transform: uppercase;
             margin-bottom: 15px;
         }
-        .footer-desc {
-            font-size: 11px;
-            color: #999999;
-            line-height: 2;
-            max-width: 350px;
-            margin: 0 auto 30px auto;
-            font-weight: 300;
-        }
-        .luxury-social {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-        .luxury-social a {
-            color: #FFFFFF;
-            font-size: 16px;
-            text-decoration: none;
-            transition: opacity 0.2s;
-        }
-        .luxury-social a:hover {
-            opacity: 0.5;
-        }
 
-        /* TOMBOL WA MELAYANG PREMIUM (MINIMALIS) */
         .footer-sticky-wa {
             position: fixed;
             bottom: 0; left: 0; right: 0;
@@ -164,12 +152,12 @@
         .btn-sticky-wa {
             display: inline-block;
             width: 100%; max-width: 440px;
-            background: #111111; /* Warna hitam, bukan hijau, agar tema kemewahan terjaga */
+            background: #111111;
             color: #FFFFFF;
             text-decoration: none;
             padding: 14px;
             font-weight: 600;
-            font-size: 12px;
+            font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 2px;
             box-sizing: border-box;
@@ -185,59 +173,46 @@
             <p>La Collection Haute Couture</p>
         </div>
 
-        <div class="collection-title">— Autumn / Winter Edition —</div>
+        <div class="collection-title">— Limited Gallery Edition —</div>
 
         <div class="editorial-card">
-            <div class="editorial-image-wrapper">
-                <img class="editorial-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500" alt="Wool Trench Coat">
+            <span class="scroll-hint">Swipe to see details →</span>
+            <div class="gallery-wrapper">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600" alt="Coat 1"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=600" alt="Coat Detail"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600" alt="Coat Look"></div>
             </div>
             <div class="editorial-info">
                 <div class="editorial-title">Oversized Wool Trench Coat</div>
                 <div class="editorial-price">IDR 2.499.000</div>
-                <a href="https://wa.me/628123456789?text=I%20want%20to%20order%20Oversized%20Wool%20Trench%20Coat" class="btn-luxury-beli" target="_blank">Inquire via WA</a>
+                <a href="https://wa.me/628123456789?text=Inquire%20Trench%20Coat" class="btn-luxury-beli" target="_blank">Inquire via WA</a>
             </div>
         </div>
 
         <div class="editorial-card">
-            <div class="editorial-image-wrapper">
-                <img class="editorial-image" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" alt="Silk Blazer">
+            <span class="scroll-hint">Swipe to see details →</span>
+            <div class="gallery-wrapper">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Blazer 1"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1548624149-f9b1859aa7d0?w=600" alt="Blazer 2"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600" alt="Blazer 3"></div>
             </div>
             <div class="editorial-info">
                 <div class="editorial-title">Minimalist Silk Blazer No. IV</div>
                 <div class="editorial-price">IDR 1.850.000</div>
-                <a href="https://wa.me/628123456789?text=I%20want%20to%20order%20Minimalist%20Silk%20Blazer" class="btn-luxury-beli" target="_blank">Inquire via WA</a>
+                <a href="https://wa.me/628123456789?text=Inquire%20Silk%20Blazer" class="btn-luxury-beli" target="_blank">Inquire via WA</a>
             </div>
-        </div>
-
-        <div class="editorial-card">
-            <div class="editorial-image-wrapper">
-                <img class="editorial-image" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500" alt="Evening Dress">
-            </div>
-            <div class="editorial-info">
-                <div class="editorial-title">Midnight Tailored Evening Dress</div>
-                <div class="editorial-price">IDR 3.100.000</div>
-                <a href="https://wa.me/628123456789?text=I%20want%20to%20order%20Midnight%20Tailored%20Evening%20Dress" class="btn-luxury-beli" target="_blank">Inquire via WA</a>
-            </div>
-        </div>
-
-        <footer class="luxury-footer">
-            <div class="footer-brand">Atelier Minimaliste</div>
-            <p class="footer-desc">Menciptakan mahakarya busana abadi dengan potongan presisi dan material premium demi kenyamanan tingkat tinggi.</p>
-            <div class="luxury-social">
-                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-pinterest"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
-            </div>
-            <p style="font-size: 9px; color: #555555; letter-spacing: 2px;">&copy; 2026 ATELIER MINIMALISTE. ALL RIGHTS RESERVED.</p>
-        </footer>
-
-        <div class="footer-sticky-wa">
-            <a href="https://wa.me/628123456789" class="btn-sticky-wa" target="_blank">
-                👑 Private Concierge / Booking Session
-            </a>
         </div>
 
     </div>
 
-</body>
-</html>
+    <footer class="luxury-footer">
+        <div class="footer-brand">Atelier Minimaliste</div>
+        <div class="luxury-social">
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-pinterest"></i></a>
+        </div>
+        <p style="font-size: 8px; color: #444444; letter-spacing: 2px;">&copy; 2026 ATELIER MINIMALISTE. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <div class="footer-sticky-wa">
+        <a href="https://wa.me/628123456789"
